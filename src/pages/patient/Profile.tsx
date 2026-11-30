@@ -1,21 +1,40 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { CalendarDays, Heart, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { profile } from '../../api'
+import { appointments, profile } from '../../api'
 import type { Profile as ProfileData } from '../../api/types'
+import { Hero } from '../../components/Hero'
+import { useFavorites } from '../../components/useFavorites'
 import { PasswordForm } from '../../components/PasswordForm'
-import { Button, Card, ErrorNotice, Input, LoadError, Loading, LtrInput, Notice, Select } from '../../components/ui'
+import { Avatar, Button, Card, ErrorNotice, Input, LoadError, Loading, LtrInput, Notice, Select } from '../../components/ui'
 import { label, PROVINCES } from '../../lib/format'
 import { rules, useZodForm } from '../../lib/useForm'
 
 export function Profile() {
-  const { t } = useTranslation()
   const query = useQuery({ queryKey: ['profile'], queryFn: profile.get })
   return (
     <>
-      <h1 className="mb-5 text-2xl font-extrabold">{t('nav.profile')}</h1>
+      
       {query.isPending ? <Loading /> : query.isError ? <LoadError error={query.error} retry={() => void query.refetch()} />
-        : <div className="grid items-start gap-5 lg:grid-cols-[1fr_24rem]"><Details data={query.data} /><PasswordForm /></div>}
+        : <><ProfileHead data={query.data} /><div className="grid items-start gap-5 lg:grid-cols-[1fr_24rem]"><Details data={query.data} /><PasswordForm /></div></>}
     </>
+  )
+}
+
+function ProfileHead({ data }: { data: ProfileData }) {
+  const { t } = useTranslation()
+  const { query } = useFavorites()
+  const lists = useQueries({ queries: (['pending', 'approved', 'rejected'] as const).map((k) => ({ queryKey: ['appointments', k], queryFn: () => appointments.mine(k) })) })
+  const name = `${data.firstName} ${data.lastName}`
+  return (
+    <div className="mb-5">
+      <Hero title={name} text={t('profile.member')} side={<Avatar name={name} src={data.profilePicture} size="size-24 text-3xl" />}>
+        <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+          {([[CalendarDays, lists.every((q) => q.data) ? lists.reduce((n, q) => n + q.data!.length, 0) : '–', 'profile.visits'], [Heart, query.data?.length ?? '–', 'profile.favoritesCount'], [MapPin, label(t, 'place', data.province), 'field.province']] as const).map(([Icon, v, key]) => (
+            <li key={key} className="flex items-center gap-2.5"><Icon className="size-5 text-sun" aria-hidden /><b>{v}</b><span className="text-sm text-white/80">{t(key)}</span></li>))}
+        </ul>
+      </Hero>
+    </div>
   )
 }
 

@@ -8,6 +8,18 @@ export function formatDate(t: TFunction, date: string) {
   const [y, m, d] = date.split('-').map(Number)
   return t('date.format', { day: d, month: t(`date.months.${m}`), year: y })
 }
+const toDate = (date: string) => { const [y, m, d] = date.split('-').map(Number); return new Date(y!, m! - 1, d!) }
+export const weekdayOf = (date: string) => toDate(date).getDay()
+export const nextDays = (count: number, from = new Date()) =>
+  Array.from({ length: count }, (_, i) => isoDate(new Date(from.getFullYear(), from.getMonth(), from.getDate() + i)))
+export function daysUntil(date: string, now = new Date()) {
+  return Math.round((toDate(date).getTime() - toDate(isoDate(now)).getTime()) / 86_400_000)
+}
+export function whenText(t: TFunction, date: string) {
+  const n = daysUntil(date)
+  return n < 0 ? t('date.past') : n === 0 ? t('date.today') : n === 1 ? t('date.tomorrow') : t('date.inDays', { count: n })
+}
+
 export const formatTime = (time: string) => time.slice(0, 5)
 
 /** 30-minute start times from 08:00 to 20:30, leaving out times already past today. */

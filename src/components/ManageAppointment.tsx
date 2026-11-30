@@ -1,14 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { CalendarDays, Clock } from 'lucide-react'
+import { Check, Clock } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { admin, manage } from '../api'
 import type { Appointment, AppointmentStatus } from '../api/types'
-import { formatDate, formatTime, isoDate, label, timeSlots } from '../lib/format'
+import { formatDate, formatTime, isoDate, timeSlots, whenText } from '../lib/format'
+import { DateBlock, SpecialtyChip } from './Bits'
 import { ConfirmDialog } from './ConfirmDialog'
-import { Button, Card, ErrorNotice, Input, Select, Textarea } from './ui'
+import { Button, ErrorNotice, Input, Select, Textarea } from './ui'
 
 const badge: Record<AppointmentStatus, string> = { PENDING: 'bg-sun-soft text-sun-ink', APPROVED: 'bg-brand-soft text-brand-dark', REJECTED: 'bg-danger-soft text-danger', CANCELLED: 'bg-mist text-ink-soft' }
+const edge: Record<AppointmentStatus, string> = { PENDING: 'bg-sun', APPROVED: 'bg-brand', REJECTED: 'bg-danger', CANCELLED: 'bg-line' }
 export const StatusBadge = ({ status }: { status: AppointmentStatus }) => {
   const { t } = useTranslation()
   return <span className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold ${badge[status]}`}>{t(`status.${status.toLowerCase()}`)}</span>
@@ -42,21 +44,22 @@ export function ManageAppointment({ a, forAdmin, onDone }: { a: Appointment; for
   const dialogError = dialog ? action.error : null
 
   return (
-    <Card className="flex flex-col">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0"><h3 className="font-bold break-words">{a.patientName}</h3><Contact phone={a.patientPhoneNumber} email={a.patientEmail} /></div>
-        <StatusBadge status={a.status} />
+    <article className="rise relative flex flex-col overflow-hidden rounded-card bg-white p-5 ps-6 shadow-[0_1px_2px_rgb(13_59_58/.05)] ring-1 ring-line">
+      <span className={`absolute inset-y-0 start-0 w-1.5 ${edge[a.status]}`} aria-hidden />
+      <div className="flex gap-4">
+        <DateBlock date={a.date} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2"><h3 className="font-bold break-words">{a.patientName}</h3><StatusBadge status={a.status} /></div>
+          <Contact phone={a.patientPhoneNumber} email={a.patientEmail} />
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm"><Clock className="size-4 text-brand" aria-hidden /><b><bdi>{formatTime(a.time)}</bdi></b><span className="text-ink-soft">· {formatDate(t, a.date)} · {whenText(t, a.date)}</span></p>
+        </div>
       </div>
-      {forAdmin && <p className="mt-3 text-sm"><b>{t('doctor.name', { name: a.doctorName })}</b> · <bdi>{label(t, 'specialty', a.doctorSpecialization)}</bdi></p>}
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
-        <span className="inline-flex items-center gap-2"><CalendarDays className="size-4 text-brand" aria-hidden />{formatDate(t, a.date)}</span>
-        <span className="inline-flex items-center gap-2"><Clock className="size-4 text-brand" aria-hidden /><bdi>{formatTime(a.time)}</bdi></span>
-      </p>
-      <p className="mt-3 text-sm break-words whitespace-pre-line text-ink-soft">{a.description}</p>
-      {a.rejectionReason && <p className="mt-3 rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger"><b>{t('appointments.reason')}</b> {a.rejectionReason}</p>}
+      {forAdmin && <p className="mt-4 flex flex-wrap items-center gap-2 text-sm"><b>{t('doctor.name', { name: a.doctorName })}</b><SpecialtyChip value={a.doctorSpecialization} /></p>}
+      <p className="mt-4 rounded-xl bg-mist px-3.5 py-2.5 text-sm break-words whitespace-pre-line">{a.description}</p>
+      {a.rejectionReason && <p className="mt-3 rounded-xl bg-danger-soft px-3.5 py-2.5 text-sm text-danger"><b>{t('appointments.reason')}</b> {a.rejectionReason}</p>}
       {!dialog && action.error ? <div className="mt-3"><ErrorNotice error={action.error} /></div> : null}
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
-        {a.status === 'PENDING' && <Button busy={action.isPending && !dialog} onClick={() => action.mutate({ run: () => manage.approve(a.id), message: 'manage.approved' })}>{t('manage.approve')}</Button>}
+        {a.status === 'PENDING' && <Button busy={action.isPending && !dialog} onClick={() => action.mutate({ run: () => manage.approve(a.id), message: 'manage.approved' })}><Check className="size-4" aria-hidden />{t('manage.approve')}</Button>}
         {active && <Button variant="quiet" onClick={() => open('time')}>{t('manage.reschedule')}</Button>}
         {active && <Button variant="quiet" onClick={() => open('reject')}>{t('manage.reject')}</Button>}
         {forAdmin && <Button variant="quiet" className="text-danger!" onClick={() => open('delete')}>{t('common.delete')}</Button>}
@@ -77,6 +80,6 @@ export function ManageAppointment({ a, forAdmin, onDone }: { a: Appointment; for
         onConfirm={() => action.mutate({ run: () => admin.deleteAppointment(a.id), message: 'admin.deleted' })}>
         <p>{t('admin.deleteAppointmentText', { patient: a.patientName, doctor: a.doctorName, date: formatDate(t, a.date), time: formatTime(a.time) })}</p>
       </ConfirmDialog>
-    </Card>
+    </article>
   )
 }

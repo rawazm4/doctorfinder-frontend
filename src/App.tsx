@@ -53,6 +53,8 @@ export function App() {
   const { email } = useSession()
   const client = useQueryClient()
   const last = useRef(email)
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname]) // new pages start at the top
   // Never show one person's saved data to the next person on this computer
   useEffect(() => { if (last.current !== email) { if (last.current) client.clear(); last.current = email } }, [email, client])
 

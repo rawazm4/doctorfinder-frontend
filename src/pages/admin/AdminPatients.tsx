@@ -6,7 +6,7 @@ import { admin } from '../../api'
 import { PersonList } from '../../components/PersonList'
 import { matches, SearchBox } from '../../components/SearchBox'
 import { Joined } from '../../components/Text'
-import { Empty, LoadError, Loading, Notice } from '../../components/ui'
+import { Empty, LoadError, Loading, Notice, PageHead } from '../../components/ui'
 import { label } from '../../lib/format'
 
 export function AdminPatients() {
@@ -19,8 +19,8 @@ export function AdminPatients() {
   const note = message || (state?.message && t(state.message))
   return (
     <>
-      <h1 className="text-2xl font-extrabold">{t('nav.patients')}</h1>
-      <div className="mt-5"><SearchBox label={t('admin.searchPatients')} value={search} onChange={setSearch} /></div>
+      <PageHead title={t('nav.patients')} text={t('admin.patientsSub')} />
+      <div><SearchBox label={t('admin.searchPatients')} value={search} onChange={setSearch} /></div>
       {note && <div className="mt-4"><Notice kind="success">{note}</Notice></div>}
       <div className="mt-5">
         {list.isPending ? <Loading /> : list.isError ? <LoadError error={list.error} retry={() => void list.refetch()} />

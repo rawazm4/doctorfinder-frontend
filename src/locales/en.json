@@ -100,7 +100,20 @@
     "count_other": "{{count}} doctors",
     "none": "No doctors found",
     "noneFiltered": "Try another name or remove a filter.",
-    "clear": "Clear filters"
+    "clear": "Clear filters",
+    "hello": "Hello, {{name}}",
+    "sub": "Search by name, or choose a specialty below.",
+    "specialties": "Browse by specialty",
+    "available": "Our doctors",
+    "next": "Your next appointment",
+    "viewAll": "View all",
+    "sort": "Sort by",
+    "sortRating": "Highest rating",
+    "sortName": "Name",
+    "statDoctors": "Doctors",
+    "statSpecialties": "Specialties",
+    "statUpcoming": "Upcoming",
+    "filters": "Filter doctors"
   },
   "doctor": {
     "name": "Dr. {{name}}",
@@ -109,14 +122,35 @@
     "clinic": "Clinic",
     "hours": "Clinic hours",
     "map": "Open in map",
-    "missing": "This doctor was not found"
+    "missing": "This doctor was not found",
+    "visit": "Visit length",
+    "visitValue": "30 minutes",
+    "location": "Location",
+    "similar": "Similar doctors",
+    "about": "Clinic information",
+    "outOf": "{{value}} out of 5"
   },
   "booking": {
     "title": "Book an appointment",
     "text": "Visits take 30 minutes. Check the clinic hours before choosing a time.",
     "submit": "Request appointment",
     "noTimes": "No times are left on this day.",
-    "done": "Request sent. The doctor will approve or reject it."
+    "done": "Request sent. The doctor will approve or reject it.",
+    "stepDate": "Choose a day",
+    "stepTime": "Choose a time",
+    "stepReason": "Tell the doctor why",
+    "otherDay": "Another day",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "pickDay": "Choose a day first.",
+    "summary": "Your request",
+    "quick": {
+      "checkup": "General checkup",
+      "followup": "Follow-up visit",
+      "results": "Discuss test results",
+      "pain": "Pain or discomfort"
+    }
   },
   "appointments": {
     "none": "Nothing here yet",
@@ -125,7 +159,12 @@
     "keep": "Keep it",
     "cancelTitle": "Cancel this appointment?",
     "cancelText": "Dr. {{name}}, {{date}} at {{time}}. This cannot be undone.",
-    "cancelled": "The appointment was cancelled."
+    "cancelled": "The appointment was cancelled.",
+    "sub": "Follow your requests and upcoming visits.",
+    "new": "Book a visit",
+    "stepRequested": "Requested",
+    "stepDecision": "Doctor's answer",
+    "stepVisit": "Visit"
   },
   "status": {
     "pending": "Pending",
@@ -137,13 +176,17 @@
     "none": "No favorites yet",
     "noneText": "Tap the heart on a doctor to save them here.",
     "addLabel": "Add Dr. {{name}} to favorites",
-    "removeLabel": "Remove Dr. {{name}} from favorites"
+    "removeLabel": "Remove Dr. {{name}} from favorites",
+    "sub": "Doctors you saved."
   },
   "profile": {
     "details": "Your details",
     "saved": "Your changes were saved.",
     "password": "Change password",
-    "passwordSaved": "Your password was changed."
+    "passwordSaved": "Your password was changed.",
+    "member": "Patient account",
+    "visits": "Appointments",
+    "favoritesCount": "Favorites"
   },
   "notFound": "This page does not exist",
   "form": {
@@ -193,6 +236,20 @@
       "10": "October",
       "11": "November",
       "12": "December"
+    },
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "past": "Past",
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
     }
   },
   "gender": {
@@ -269,7 +326,16 @@
     "deleteAppointmentText": "{{patient}} with Dr. {{doctor}}, {{date}} at {{time}}. This cannot be undone.",
     "missing": "This was not found",
     "editLabel": "Edit {{name}}",
-    "deleteLabel": "Delete {{name}}"
+    "deleteLabel": "Delete {{name}}",
+    "hello": "Welcome back",
+    "sub": "Here is what is happening in DoctorFinder.",
+    "byStatus": "Appointments by status",
+    "bySpecialty": "Doctors by specialty",
+    "quick": "Quick actions",
+    "managePatients": "Manage patients",
+    "doctorsSub": "Add, edit and remove doctors.",
+    "patientsSub": "Everyone who signed up.",
+    "appointmentsSub": "Every request in the system."
   },
   "manage": {
     "approve": "Approve",
@@ -289,6 +355,19 @@
     "noneWaiting": "No requests are waiting",
     "upcoming": "Upcoming approved",
     "signedInAs": "Signed in as",
-    "details": "Your clinic details are managed by the administrator. Contact them to change your details, hours or photo."
+    "details": "Your clinic details are managed by the administrator. Contact them to change your details, hours or photo.",
+    "hello": "Your day",
+    "sub": "Requests and visits at a glance.",
+    "appointmentsSub": "Requests from your patients.",
+    "accountSub": "Your login and security."
+  },
+  "role": {
+    "PATIENT": "Patient",
+    "DOCTOR": "Doctor",
+    "ADMIN": "Administrator"
+  },
+  "footer": {
+    "text": "Find the right doctor and book your visit.",
+    "demo": "Demo project"
   }
 }

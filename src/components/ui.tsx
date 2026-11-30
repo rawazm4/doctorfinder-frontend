@@ -53,8 +53,15 @@ export function Textarea({ label, error, hint, ...rest }: ComponentProps<'textar
   return <Field id={id} label={label} error={error} hint={hint}><textarea rows={4} {...rest} {...aria(id, error)} className={control} /></Field>
 }
 
+export const PageHead = ({ title, text, action }: { title: string; text?: string; action?: ReactNode }) => (
+  <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div><h1 className="text-2xl font-extrabold sm:text-3xl">{title}</h1>{text && <p className="mt-1 text-ink-soft">{text}</p>}</div>
+    {action}
+  </div>
+)
+
 export const Card = ({ className = '', children }: { className?: string; children: ReactNode }) => (
-  <div className={`rounded-card bg-white p-5 ring-1 ring-line ${className}`}>{children}</div>
+  <div className={`rounded-card bg-white p-5 shadow-[0_1px_2px_rgb(13_59_58/.05)] ring-1 ring-line ${className}`}>{children}</div>
 )
 
 export function Notice({ kind, children }: { kind: 'error' | 'success'; children: ReactNode }) {
@@ -80,17 +87,17 @@ export function LoadError({ error, retry }: { error: unknown; retry: () => void 
   return <div className="mx-auto max-w-md space-y-3 py-10 text-center"><ErrorNotice error={error} /><Button variant="quiet" onClick={retry}>{t('common.retry')}</Button></div>
 }
 export const Empty = ({ title, text, action }: { title: string; text?: string; action?: ReactNode }) => (
-  <div className="flex flex-col items-center gap-2 rounded-card border border-dashed border-line px-6 py-14 text-center">
-    <Inbox className="size-8 text-brand" aria-hidden />
+  <div className="flex flex-col items-center gap-2 rounded-card border border-dashed border-line bg-white/60 px-6 py-12 text-center">
+    <span className="mb-1 grid size-16 place-items-center rounded-full bg-brand-soft"><Inbox className="size-7 text-brand" aria-hidden /></span>
     <h2 className="font-semibold">{title}</h2>
     {text && <p className="max-w-sm text-sm text-ink-soft">{text}</p>}
     {action && <div className="mt-3">{action}</div>}
   </div>
 )
 
-export function Avatar({ name, src, size = 'size-14' }: { name: string; src?: string | null; size?: string }) {
+export function Avatar({ name, src, size = 'size-14', look }: { name: string; src?: string | null; size?: string; look?: { tint: string; ink: string } }) {
   return (
-    <span className={`relative grid ${size} shrink-0 place-items-center overflow-hidden rounded-2xl bg-brand-soft text-lg font-bold text-brand-dark`}>
+    <span style={look && { background: look.tint, color: look.ink }} className={`relative grid ${size} shrink-0 place-items-center overflow-hidden rounded-2xl bg-brand-soft font-bold text-brand-dark`}>
       <span aria-hidden>{initials(name)}</span>
       {src && /^https?:\/\//.test(src) && (
         <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover"

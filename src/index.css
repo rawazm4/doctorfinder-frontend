@@ -29,3 +29,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+@layer components {
+  /* Quiet dotted texture used on dark panels */
+  .dots { background-image: radial-gradient(currentColor 1px, transparent 1.4px); background-size: 18px 18px; }
+  .lift { transition: transform .18s ease, box-shadow .18s ease; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgb(13 59 58 / .35); }
+  .rise { animation: rise .35s ease both; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }

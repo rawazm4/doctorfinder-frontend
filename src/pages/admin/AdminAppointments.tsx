@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router-dom'
 import { admin } from '../../api'
 import { ManageAppointment } from '../../components/ManageAppointment'
 import { matches, SearchBox } from '../../components/SearchBox'
-import { Empty, LoadError, Loading, Notice, Select } from '../../components/ui'
+import { Empty, LoadError, Loading, Notice, PageHead, Select } from '../../components/ui'
 
 const STATUSES = ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED']
 
@@ -21,8 +21,8 @@ export function AdminAppointments() {
     .sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`))
   return (
     <>
-      <h1 className="text-2xl font-extrabold">{t('nav.appointments')}</h1>
-      <div className="mt-5 flex flex-wrap items-end gap-3">
+      <PageHead title={t('nav.appointments')} text={t('admin.appointmentsSub')} />
+      <div className="flex flex-wrap items-end gap-3">
         <div className="w-full sm:w-52"><Select label={t('field.status')} value={status} onChange={(e) => setParams(e.target.value ? { status: e.target.value } : {}, { replace: true })}>
           <option value="">{t('common.all')}</option>
           {STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s.toLowerCase()}`)}</option>)}
